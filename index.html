@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SERVICE TG — Mini App</title>
+  <title>TG PLUS — Личный Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #131823;
-      --surface-2: #1a2130;
+      --bg: #090c12;
+      --surface: #121722;
+      --surface-2: #192131;
       --border: rgba(255, 255, 255, 0.08);
       --text: #f3f6fb;
-      --muted: #8b97ae;
+      --muted: #8a97ae;
       --accent: #3b82f6;
-      --accent-2: #8b5cf6;
+      --accent-2: #7c3aed;
       --success: #10b981;
       --danger: #ef4444;
-      --warn: #f59e0b;
       --radius: 16px;
     }
 
@@ -25,60 +24,51 @@
 
     body {
       margin: 0;
-      padding: 0 0 88px 0;
+      padding: 0 0 86px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.14), transparent 40%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
     .container {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 16px 14px;
+      padding: 14px;
     }
 
-    /* Header / Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(139,92,246,0.18));
-      border: 1px solid rgba(139, 92, 246, 0.28);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .hero-top {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.18), rgba(124,58,237,0.15));
+      border: 1px solid rgba(124, 58, 237, 0.28);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.4px;
+      font-size: 16px;
     }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
+    .brand-ico {
+      width: 34px; height: 34px;
       border-radius: 11px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       font-size: 17px;
-      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 6px 18px rgba(59,130,246,0.35);
     }
-    .status-pill {
+    .pill {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
@@ -86,105 +76,76 @@
       color: #6ee7b7;
       white-space: nowrap;
     }
-    .hero-sub {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #cbd5e1;
+    .pill.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
     }
 
-    /* Sub-tabs */
-    .seg-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 12.5px;
-      padding: 10px 6px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .seg-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
-    }
+    .view { display: none; animation: fadeIn 0.18s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Cards */
-    .cards {
-      display: grid;
-      gap: 10px;
-    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      margin-bottom: 12px;
     }
-    .card.clickable { cursor: pointer; }
-    .card.clickable:active { transform: scale(0.985); }
-    .card.clickable:hover { border-color: rgba(59, 130, 246, 0.45); }
-
-    .srv-head {
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .srv-title-wrap {
-      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .srv-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--surface-2);
+    .muted { color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+    .seg-tabs {
       display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
-    .srv-title { font-size: 14.5px; font-weight: 700; margin: 0; }
-    .srv-price { font-size: 12px; color: #93c5fd; font-weight: 600; margin-top: 2px; }
-    .badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(139, 92, 246, 0.16);
-      color: #c4b5fd;
-      border: 1px solid rgba(139, 92, 246, 0.3);
-      white-space: nowrap;
-    }
-    .srv-desc {
-      margin: 6px 0 0 0;
-      font-size: 12.5px;
+    .seg-btn {
+      border: none;
+      background: transparent;
       color: var(--muted);
-      line-height: 1.45;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
     }
 
-    /* Section visibility */
-    .view { display: none; animation: fadeIn 0.2s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-val { font-size: 18px; font-weight: 800; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Forms & Inputs */
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 11px; }
     .field label {
       display: block;
       font-size: 12px;
@@ -198,46 +159,40 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-size: 13.5px;
       font-family: inherit;
       outline: none;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-    }
-    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 84px; resize: vertical; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 10px 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       font-size: 13px;
     }
 
     .btn {
       width: 100%;
       border: none;
-      border-radius: 13px;
-      padding: 13px 16px;
-      font-size: 14px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 6px 16px rgba(59,130,246,0.28);
     }
     .btn:active { transform: scale(0.985); }
     .btn.secondary {
@@ -248,17 +203,17 @@
     }
     .btn.danger {
       background: linear-gradient(135deg, #ef4444, #dc2626);
-      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+      box-shadow: 0 6px 16px rgba(239,68,68,0.28);
     }
     .btn.small {
-      padding: 8px 12px;
-      font-size: 12.5px;
       width: auto;
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 10px;
     }
 
-    /* Chat picker */
     .chat-list {
-      max-height: 210px;
+      max-height: 200px;
       overflow-y: auto;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -269,51 +224,55 @@
     .chat-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px;
+      gap: 9px;
+      padding: 7px 8px;
       border-radius: 9px;
-      cursor: pointer;
       font-size: 13px;
+      cursor: pointer;
     }
     .chat-item:hover { background: rgba(255,255,255,0.04); }
     .chat-item small { color: var(--muted); display: block; font-size: 11px; }
 
-    /* Log box */
     .log-box {
-      background: #070a0f;
+      background: #06090e;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px;
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 11.5px;
       color: #94a3b8;
-      max-height: 170px;
+      max-height: 180px;
       overflow-y: auto;
       white-space: pre-wrap;
       line-height: 1.45;
     }
 
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-card {
+    .list-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px;
-      text-align: center;
+      padding: 11px 12px;
+      margin-bottom: 8px;
     }
-    .stat-val { font-size: 18px; font-weight: 800; }
-    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .list-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .actions-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: rgba(11, 14, 20, 0.92);
+      background: rgba(9, 12, 18, 0.94);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid;
@@ -336,320 +295,305 @@
       cursor: pointer;
     }
     .nav-btn .ico { font-size: 18px; line-height: 1; }
-    .nav-btn.active {
-      color: #fff;
-      background: rgba(59, 130, 246, 0.14);
-    }
-
-    /* Modal Sheet */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border-top: 1px solid rgba(255,255,255,0.12);
-      border-radius: 22px 22px 0 0;
-      padding: 18px 16px 24px;
-    }
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .close-btn {
-      border: none;
-      background: var(--surface-2);
-      color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .tariff-opt {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
-    .tariff-opt.selected {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.14);
-    }
+    .nav-btn.active { color: #fff; background: rgba(59, 130, 246, 0.16); }
 
     .toast {
       position: fixed;
-      top: 14px;
-      left: 50%;
+      top: 14px; left: 50%;
       transform: translateX(-50%);
       background: #1e293b;
       color: #fff;
-      border: 1px solid rgba(59, 130, 246, 0.5);
+      border: 1px solid rgba(59,130,246,0.5);
       padding: 10px 16px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
       z-index: 200;
       display: none;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      max-width: 90%;
+      text-align: center;
     }
     .toast.show { display: block; }
-
-    .feature-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 8px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    .feature-list li {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 12px;
-    }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
   <div class="container">
-    <div class="hero">
-      <div class="hero-top">
-        <div class="brand">
-          <div class="brand-logo">🚀</div>
-          <span id="brandTitle">SERVICE TG</span>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-ico">⚡</div>
+        <div>
+          <div id="appTitle">TG PLUS PANEL</div>
+          <div id="accSub" class="muted" style="font-size:11px;">Личная панель управления</div>
         </div>
-        <span id="connBadge" class="status-pill">Mini App Online</span>
       </div>
-      <p class="hero-sub">
-        Реклама, рассылки, парсинг ЦА, папки чатов, софт TG &amp; MAX, прокси, VPS и встроенный локальный рассыльщик.
-      </p>
+      <span id="apiPill" class="pill">Подключение...</span>
     </div>
 
-    <!-- ВКЛАДКА 1: КАТАЛОГ -->
-    <section id="view-catalog" class="view active">
-      <div class="seg-tabs">
-        <button class="seg-btn active" onclick="setCat('traffic', this)">📢 Трафик</button>
-        <button class="seg-btn" onclick="setCat('tools', this)">🛠 Базы / Софт</button>
-        <button class="seg-btn" onclick="setCat('infra', this)">⚡ Сервисы</button>
-      </div>
-      <div id="catalogList" class="cards"></div>
-    </section>
-
-    <!-- ВКЛАДКА 2: РАССЫЛЬЩИК ПО ЧАТАМ -->
-    <section id="view-mailer" class="view">
-      <div class="card" style="margin-bottom: 12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-          <div>
-            <div style="font-weight:700; font-size:15px;">⚡ Рассыльщик по чатам</div>
-            <div id="mailerAccStatus" style="font-size:12px; color:var(--muted); margin-top:2px;">
-              Работает локально с вашего ПК без хостинга
-            </div>
-          </div>
-          <button class="btn secondary small" onclick="loadAccountChats()">🔄 Чаты</button>
+    <!-- ВКЛАДКА 1: РАССЫЛЬЩИК -->
+    <section id="view-mailer" class="view active">
+      <div class="card">
+        <div class="card-title">
+          <span>📢 Рассылка по чатам</span>
+          <button class="btn secondary small" onclick="loadAccountChats()">🔄 Чаты аккаунта</button>
         </div>
 
         <div class="stat-grid">
-          <div class="stat-card">
+          <div class="stat-box">
             <div id="stSent" class="stat-val" style="color:var(--success)">0</div>
             <div class="stat-lbl">Отправлено</div>
           </div>
-          <div class="stat-card">
+          <div class="stat-box">
             <div id="stFail" class="stat-val" style="color:var(--danger)">0</div>
             <div class="stat-lbl">Ошибок</div>
           </div>
-          <div class="stat-card">
+          <div class="stat-box">
             <div id="stRound" class="stat-val" style="color:#93c5fd">0/0</div>
             <div class="stat-lbl">Круг</div>
           </div>
         </div>
 
-        <div class="field">
-          <label>Режим отправки</label>
-          <select id="mMode">
-            <option value="telethon">👤 Аккаунт Telethon (любые чаты и группы)</option>
-            <option value="bot_chats">🤖 Бот (группы/каналы, где есть бот)</option>
-            <option value="bot_users">👥 Бот (пользователи бота)</option>
-          </select>
+        <div class="grid-2">
+          <div class="field">
+            <label>Режим</label>
+            <select id="mMode">
+              <option value="telethon">👤 Аккаунт (любые чаты)</option>
+              <option value="bot_chats">🤖 Бот (чаты с ботом)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Подставить папку чатов</label>
+            <select id="mFolderPick" onchange="applyFolderToTargets()">
+              <option value="">— Выбрать папку —</option>
+            </select>
+          </div>
         </div>
 
-        <div id="chatsPickerWrap" style="display:none; margin-bottom:12px;">
+        <div id="chatsPickerWrap" style="display:none; margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <label style="margin:0; font-size:12px; color:#cbd5e1;">Выберите чаты аккаунта:</label>
+            <span class="muted">Чаты вашего аккаунта:</span>
             <button class="btn secondary small" onclick="toggleAllChats()">Выбрать все</button>
           </div>
           <div id="chatsList" class="chat-list"></div>
         </div>
 
         <div class="field">
-          <label>Чаты вручную (по одному на строку: @username, t.me/... или ID)</label>
+          <label>Список чатов (каждый с новой строки: @chat, t.me/... или ID)</label>
           <textarea id="mTargets" placeholder="@chat_one&#10;https://t.me/chat_two&#10;-1001234567890" style="min-height:68px;"></textarea>
         </div>
 
         <div class="field">
-          <label>Текст рассылки (поддерживается HTML и спинтакс {Привет|Добрый день})</label>
-          <textarea id="mText" placeholder="{🚀|⚡} <b>Реклама в Telegram!</b>&#10;Только целевая аудитория и лучшие цены.&#10;Подробности: @your_bot"></textarea>
+          <label style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Текст поста (HTML + спинтакс {Привет|Добрый день})</span>
+            <select id="mTplPick" onchange="applyTemplateToText()" style="width:auto; padding:4px 8px; font-size:11.5px;">
+              <option value="">Шаблон...</option>
+            </select>
+          </label>
+          <textarea id="mText" placeholder="{🚀|⚡} <b>Ваше объявление...</b>"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Прикрепить картинку / баннер (необязательно)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="file" id="mPhotoInput" accept="image/*" onchange="uploadPhoto()" style="font-size:12px;" />
+            <button id="mPhotoClear" class="btn secondary small" style="display:none;" onclick="clearPhoto()">✕</button>
+          </div>
+          <div id="mPhotoStatus" class="muted" style="margin-top:4px;"></div>
         </div>
 
         <div class="toggle-row">
-          <span>📢 Режим с отметками участников (@)</span>
-          <input type="checkbox" id="mMentions" style="width:18px; height:18px;" />
+          <span>🏷 Отмечать участников чата (@)</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="number" id="mMentionCount" value="5" min="1" max="15" style="width:56px; padding:5px 8px; font-size:12px;" title="Кол-во отметок" />
+            <input type="checkbox" id="mMentions" style="width:18px; height:18px;" />
+          </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
             <label>Пауза ОТ (сек)</label>
-            <input type="number" id="mDelayMin" value="5" min="1" />
+            <input type="number" id="mDelayMin" value="10" min="1" />
           </div>
           <div class="field">
             <label>Пауза ДО (сек)</label>
-            <input type="number" id="mDelayMax" value="12" min="1" />
+            <input type="number" id="mDelayMax" value="25" min="1" />
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label>Кол-во кругов</label>
+            <label>Кругов</label>
             <input type="number" id="mRounds" value="1" min="1" max="100" />
           </div>
           <div class="field">
             <label>Пауза меж кругами (сек)</label>
-            <input type="number" id="mRoundPause" value="60" min="5" />
+            <input type="number" id="mRoundPause" value="120" min="5" />
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <div class="grid-2">
           <button class="btn" onclick="startBroadcast()">▶ Запустить</button>
           <button class="btn danger" onclick="stopBroadcast()">⏹ Остановить</button>
         </div>
       </div>
 
       <div class="card">
-        <div style="font-size:12.5px; font-weight:700; margin-bottom:8px;">📜 Лог рассылки (в реальном времени)</div>
+        <div class="card-title"><span>📜 Живой лог</span></div>
         <div id="mailerLogs" class="log-box">Ожидание запуска...</div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: ГАРАНТИИ -->
-    <section id="view-info" class="view">
-      <div class="card" style="margin-bottom:12px;">
-        <h3 style="margin:0 0 10px 0; font-size:16px;">🛡 Почему выбирают SERVICE TG</h3>
-        <ul class="feature-list">
-          <li><b>✔ Опыт и гарантия:</b> проверенные базы и софт без скрытых подписок.</li>
-          <li><b>✔ Отзывы и отчёты:</b> отчётность по каждой рассылке и парсингу.</li>
-          <li><b>✔ Безопасность:</b> конфиденциальность и работа без риска для ваших личных данных.</li>
-          <li><b>✔ База чатов:</b> любые тематики, серый/тёмный и белый трафик, каналы, сайты, любые GEO.</li>
-          <li><b>✔ Оплата любым способом:</b> USDT, карты РФ/СБП, CryptoBot, Telegram Stars.</li>
-        </ul>
+    <!-- ВКЛАДКА 2: ПАРСЕР -->
+    <section id="view-parser" class="view">
+      <div class="seg-tabs">
+        <button class="seg-btn active" onclick="setParserSub('chats', this)">🔍 Поиск чатов</button>
+        <button class="seg-btn" onclick="setParserSub('members', this)">👥 Парсинг людей</button>
       </div>
-      <div class="card">
-        <div style="font-weight:700; margin-bottom:6px;">💬 Нужен индивидуальный расчёт?</div>
-        <p class="srv-desc" style="margin-bottom:12px;">
-          Опишите задачу — подберём базу чатов, настроим рассылку или соберём бота под ключ.
-        </p>
-        <button class="btn" onclick="sendSupportPing()">Написать менеджеру</button>
+
+      <div id="parser-chats" class="card">
+        <div class="card-title"><span>🔍 Поиск открытых чатов и каналов</span></div>
+        <div class="field">
+          <label>Ключевое слово / ниша / GEO</label>
+          <input type="text" id="pQuery" placeholder="Например: барахолка москва, крипта, услуги" />
+        </div>
+        <button class="btn" onclick="runChatSearch()">Найти чаты</button>
+        <div id="pChatsActions" style="display:none; margin-top:10px;" class="actions-row">
+          <button class="btn secondary small" onclick="sendParsedChatsToMailer()">➡ В рассылку</button>
+          <button class="btn secondary small" onclick="saveParsedChatsAsFolder()">📂 Сохранить папкой</button>
+        </div>
+        <div id="pChatsResults" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="parser-members" class="card" style="display:none;">
+        <div class="card-title"><span>👥 Сбор участников из чата</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Чат (@username или ссылка)</label>
+            <input type="text" id="pMemberChat" placeholder="@example_chat" />
+          </div>
+          <div class="field">
+            <label>Лимит людей</label>
+            <input type="number" id="pMemberLimit" value="100" min="10" max="500" />
+          </div>
+        </div>
+        <button class="btn" onclick="runMemberParse()">Собрать аудиторию</button>
+        <div id="pMembersActions" style="display:none; margin-top:10px;" class="actions-row">
+          <button class="btn secondary small" onclick="copyParsedMembers()">📋 Скопировать @username</button>
+        </div>
+        <div id="pMembersResults" style="margin-top:12px;"></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 4: ЗАКАЗЫ / ПРОФИЛЬ -->
-    <section id="view-orders" class="view">
-      <div class="card" style="margin-bottom:12px;">
-        <div style="font-weight:700; font-size:15px;">👤 Ваш профиль</div>
-        <div id="profileMeta" style="font-size:12.5px; color:var(--muted); margin-top:4px;">
-          Загрузка данных...
-        </div>
+    <!-- ВКЛАДКА 3: БАЗЫ И ШАБЛОНЫ -->
+    <section id="view-bases" class="view">
+      <div class="seg-tabs">
+        <button class="seg-btn active" onclick="setBasesSub('folders', this)">📂 Папки чатов</button>
+        <button class="seg-btn" onclick="setBasesSub('templates', this)">📝 Шаблоны</button>
       </div>
-      <div id="ordersList" class="cards"></div>
+
+      <div id="bases-folders">
+        <div class="card">
+          <div class="card-title"><span>➕ Новая папка чатов</span></div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Название папки</label>
+              <input type="text" id="fName" placeholder="Крипта РФ / Услуги" />
+            </div>
+            <div class="field">
+              <label>Тег / GEO</label>
+              <input type="text" id="fTag" placeholder="RU / EU" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Чаты (по одному на строку)</label>
+            <textarea id="fChats" placeholder="@chat1&#10;@chat2"></textarea>
+          </div>
+          <button class="btn" onclick="createFolder()">Сохранить папку</button>
+        </div>
+        <div id="foldersList"></div>
+      </div>
+
+      <div id="bases-templates" style="display:none;">
+        <div class="card">
+          <div class="card-title"><span>➕ Новый шаблон поста</span></div>
+          <div class="field">
+            <label>Название шаблона</label>
+            <input type="text" id="tName" placeholder="Оффер №1" />
+          </div>
+          <div class="field">
+            <label>Текст поста (поддерживается спинтакс {А|Б})</label>
+            <textarea id="tBody" placeholder="{Привет|Добрый день}! ..."></textarea>
+          </div>
+          <button class="btn" onclick="createTemplate()">Сохранить шаблон</button>
+        </div>
+        <div id="templatesList"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ПРОКСИ И ОТЧЁТЫ -->
+    <section id="view-tools" class="view">
+      <div class="card">
+        <div class="card-title"><span>🛰 Мои Proxy / MTProto</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Название</label>
+            <input type="text" id="prLabel" placeholder="NL SOCKS5 #1" />
+          </div>
+          <div class="field">
+            <label>Тип</label>
+            <select id="prType">
+              <option value="SOCKS5">SOCKS5</option>
+              <option value="MTProto">MTProto</option>
+              <option value="HTTP">HTTP</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Данные прокси (ip:port:user:pass или tg://proxy?...)</label>
+          <input type="text" id="prValue" placeholder="1.2.3.4:1080:user:pass" />
+        </div>
+        <button class="btn" onclick="createProxy()">Сохранить прокси</button>
+        <div id="proxiesList" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📊 Отчёты прошлых рассылок</span></div>
+        <div id="historyList"></div>
+      </div>
     </section>
   </div>
 
   <!-- Нижняя навигация -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchView('catalog', this)">
-      <span class="ico">🛍</span><span>Каталог</span>
-    </button>
-    <button class="nav-btn" onclick="switchView('mailer', this)">
+    <button class="nav-btn active" onclick="switchView('mailer', this)">
       <span class="ico">⚡</span><span>Рассылка</span>
     </button>
-    <button class="nav-btn" onclick="switchView('info', this)">
-      <span class="ico">🛡</span><span>Гарантии</span>
+    <button class="nav-btn" onclick="switchView('parser', this)">
+      <span class="ico">🔍</span><span>Парсер</span>
     </button>
-    <button class="nav-btn" onclick="switchView('orders', this)">
-      <span class="ico">📦</span><span>Профиль</span>
+    <button class="nav-btn" onclick="switchView('bases', this)">
+      <span class="ico">📂</span><span>Базы</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('tools', this)">
+      <span class="ico">⚙️</span><span>Отчёты</span>
     </button>
   </nav>
 
-  <!-- Модальное окно оформления заказа -->
-  <div id="orderModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="sheet">
-      <div class="sheet-head">
-        <div style="font-weight:800; font-size:16px;" id="modalTitle">Услуга</div>
-        <button class="close-btn" onclick="closeModal()">✕</button>
-      </div>
-      <p id="modalDesc" class="srv-desc" style="margin-bottom:14px;"></p>
-      <div style="font-size:12px; font-weight:700; color:#cbd5e1; margin-bottom:8px;">Выберите тариф:</div>
-      <div id="modalTariffs"></div>
-      <div class="field" style="margin-top:12px;">
-        <label id="modalPrompt">Комментарий / ТЗ к заказу:</label>
-        <textarea id="modalDetails" placeholder="Укажите тематику, GEO, текст или @username..."></textarea>
-      </div>
-      <button class="btn" onclick="submitOrder()">💳 Оформить заказ</button>
-    </div>
-  </div>
-
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
-    // Статический резервный каталог (работает даже на GitHub Pages без бэкенда)
-    const FALLBACK_CATALOG = [
-      { key: "mail_tag", cat: "traffic", title: "Рассылка с отметками @", icon: "📢", badge: "Хит", desc: "Точечная рассылка по целевым чатам с упоминанием участников. Любые тематики и GEO.", prompt: "Укажите тематику / GEO, текст сообщения и ссылку:", tariffs: [{id:1,name:"500 сообщений",price:1500},{id:2,name:"1 500 сообщений",price:3900},{id:3,name:"5 000 сообщений",price:11000}] },
-      { key: "mail_notag", cat: "traffic", title: "Рассылка без отметок", icon: "✉️", badge: "Выгодно", desc: "Нативная массовая рассылка по открытым чатам без тегов с отчётом.", prompt: "Укажите нишу, GEO и текст рекламного поста:", tariffs: [{id:4,name:"1 000 сообщений",price:1200},{id:5,name:"3 000 сообщений",price:3100},{id:6,name:"10 000 сообщений",price:8900}] },
-      { key: "max_pack", cat: "traffic", title: "Рассылка и софт MAX", icon: "🚀", badge: "Новинка", desc: "Комплексное продвижение и софт автоматизации под платформу MAX.", prompt: "Укажите нишу и нужный формат (под ключ или софт):", tariffs: [{id:7,name:"Тестовый запуск MAX",price:2500},{id:8,name:"Софт MAX (вечная лицензия)",price:6500},{id:9,name:"Под ключ (Софт + База)",price:12000}] },
-      { key: "soft_life", cat: "tools", title: "Софт без абонентской платы", icon: "💻", badge: "Навсегда", desc: "Собственный софт для рассылок и парсинга без ежемесячных платежей.", prompt: "Укажите вашу ОС (Windows / Linux / macOS):", tariffs: [{id:10,name:"Telegram Sender PRO",price:5900},{id:11,name:"Комбайн TG + Парсер",price:9500},{id:12,name:"Полный пакет TG + MAX",price:13900}] },
-      { key: "parsing", cat: "tools", title: "Поиск / парсинг чатов и каналов", icon: "🔍", badge: "Точно", desc: "Сбор живой ЦА, активных чатов, каналов и сайтов по ключевым словам и GEO.", prompt: "Опишите ключевые слова, GEO и нужный формат базы:", tariffs: [{id:13,name:"До 500 чатов/каналов",price:1000},{id:14,name:"До 2 500 объектов",price:2400},{id:15,name:"Активная ЦА (до 20k)",price:3500}] },
-      { key: "folders", cat: "tools", title: "Папки чатов (любые тематики)", icon: "📂", badge: "1 клик", desc: "Готовые папки Telegram-чатов: любые тематики, серый/тёмный и белый трафик, любые GEO.", prompt: "Укажите тематику и GEO:", tariffs: [{id:16,name:"1 папка (100+ чатов)",price:900},{id:17,name:"Пакет 3 папки (300+ чатов)",price:2200},{id:18,name:"VIP-база 10 папок",price:5900}] },
-      { key: "proxy", cat: "infra", title: "Proxy / Telegram MTProto", icon: "🛰", badge: "Быстро", desc: "Приватные прокси SOCKS5/HTTP и стабильные Telegram MTProto.", prompt: "Укажите страну (GEO) и формат:", tariffs: [{id:19,name:"MTProto Private (30 дн.)",price:450},{id:20,name:"10 SOCKS5 IPv4 (30 дн.)",price:1400},{id:21,name:"50 SOCKS5 IPv4 (30 дн.)",price:5500}] },
-      { key: "vps", cat: "infra", title: "Облачные серверы VPS / VDS", icon: "🖥", badge: "NVMe", desc: "Серверы с чистыми IP под ботов, софт и парсеры. Выдача за 15 минут.", prompt: "Укажите локацию и ОС:", tariffs: [{id:22,name:"Start: 2 vCPU / 4 GB RAM",price:1200},{id:23,name:"Pro: 4 vCPU / 8 GB RAM",price:2400},{id:24,name:"Ultra: 8 vCPU / 16 GB RAM",price:4500}] },
-      { key: "stars", cat: "infra", title: "TG Premium / Звёзды", icon: "⭐", badge: "Моментально", desc: "Пополнение Telegram Stars и активация Premium по @username без входа.", prompt: "Отправьте @username аккаунта:", tariffs: [{id:25,name:"500 Telegram Stars",price:950},{id:26,name:"2 500 Telegram Stars",price:4400},{id:27,name:"TG Premium — 3 месяца",price:1350},{id:28,name:"TG Premium — 12 месяцев",price:3900}] },
-      { key: "builder", cat: "infra", title: "Конструктор чат-ботов", icon: "🤖", badge: "Под ключ", desc: "Разработка ботов и Mini App: витрины, автопродажи, админ-панель.", prompt: "Кратко опишите идею бота:", tariffs: [{id:29,name:"Бот-визитка / заявки",price:4900},{id:30,name:"Магазин услуг / Mini App",price:11900},{id:31,name:"Разработка под ключ",price:24900}] }
-    ];
-
-    let catalog = FALLBACK_CATALOG;
-    let activeCat = "traffic";
     let apiOnline = false;
-    let selectedService = null;
-    let selectedTariff = null;
-    let loadedChats = [];
+    let folders = [];
+    let templates = [];
+    let proxies = [];
+    let historyItems = [];
+    let parsedChats = [];
+    let parsedMembers = [];
+    let uploadedMediaPath = "";
     let pollTimer = null;
-
-    function fmtPrice(p) {
-      return Number(p).toLocaleString("ru-RU") + " ₽";
-    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -658,49 +602,49 @@
       setTimeout(() => el.classList.remove("show"), 3200);
     }
 
+    function authHeaders(extra = {}) {
+      const h = { ...extra };
+      if (tg && tg.initData) h["X-Telegram-Init-Data"] = tg.initData;
+      return h;
+    }
+
     async function apiCall(path, method = "GET", body = null) {
-      const opts = { method, headers: { "Content-Type": "application/json" } };
+      const opts = { method, headers: authHeaders({ "Content-Type": "application/json" }) };
       if (body) opts.body = JSON.stringify(body);
       const res = await fetch(path, opts);
       return await res.json();
     }
 
-    async function initApp() {
-      // Профиль из Telegram SDK
-      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-      document.getElementById("profileMeta").innerHTML = u
-        ? `<b>${u.first_name || ""} ${u.last_name || ""}</b> (${u.username ? "@"+u.username : "ID "+u.id})`
-        : "Локальный режим (ПК / браузер) — полный доступ администратора";
-
-      // Проверка локального Python API
+    async function bootstrap() {
       try {
         const data = await apiCall("/api/bootstrap");
         if (data && data.ok) {
           apiOnline = true;
-          catalog = data.catalog;
-          document.getElementById("brandTitle").textContent = data.brand_name || "SERVICE TG";
-          document.getElementById("connBadge").textContent = "Live Local API";
-          if (data.telethon_status) {
-            document.getElementById("mailerAccStatus").textContent = data.telethon_status;
-          }
-          renderOrders(data.orders || []);
+          document.getElementById("appTitle").textContent = data.app_name || "TG PLUS PANEL";
+          document.getElementById("accSub").textContent = data.telethon_status || "Локальный сервер активен";
+          const pill = document.getElementById("apiPill");
+          pill.textContent = "Live Local API";
+          pill.classList.remove("warn");
+
+          folders = data.folders || [];
+          templates = data.templates || [];
+          proxies = data.proxies || [];
+          historyItems = data.history || [];
+
+          renderAllLists();
           updateMailerUI(data.broadcast);
           startPolling();
+          return;
+        } else if (data && data.error) {
+          showToast(data.error);
         }
-      } catch (e) {
-        apiOnline = false;
-        document.getElementById("connBadge").textContent = tg ? "TG Static Mode" : "Offline Demo";
-        document.getElementById("ordersList").innerHTML =
-          '<div class="card"><div class="srv-desc">История заказов доступна в боте через «Профиль» или при локальном подключении.</div></div>';
-      }
-      renderCatalog();
-    }
+      } catch (e) {}
 
-    function setCat(cat, btn) {
-      activeCat = cat;
-      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderCatalog();
+      apiOnline = false;
+      const pill = document.getElementById("apiPill");
+      pill.textContent = tg ? "Static (sendData)" : "Offline";
+      pill.classList.add("warn");
+      document.getElementById("accSub").textContent = "Для живого парсинга и чатов подключите cloudflared";
     }
 
     function switchView(name, btn) {
@@ -708,195 +652,198 @@
       document.getElementById("view-" + name).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      if (name === "mailer" && apiOnline) refreshMailerStatus();
     }
 
-    function renderCatalog() {
-      const wrap = document.getElementById("catalogList");
-      const items = catalog.filter(s => s.cat === activeCat);
-      wrap.innerHTML = items.map(s => {
-        const minPrice = Math.min(...s.tariffs.map(t => t.price));
-        return `
-          <div class="card clickable" onclick="openService('${s.key}')">
-            <div class="srv-head">
-              <div class="srv-title-wrap">
-                <div class="srv-icon">${s.icon || "⚡"}</div>
-                <div>
-                  <h4 class="srv-title">${s.title}</h4>
-                  <div class="srv-price">от ${fmtPrice(minPrice)}</div>
-                </div>
-              </div>
-              <span class="badge">${s.badge || "Топ"}</span>
-            </div>
-            <p class="srv-desc">${s.desc}</p>
+    function setParserSub(sub, btn) {
+      document.querySelectorAll("#view-parser .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("parser-chats").style.display = sub === "chats" ? "block" : "none";
+      document.getElementById("parser-members").style.display = sub === "members" ? "block" : "none";
+    }
+
+    function setBasesSub(sub, btn) {
+      document.querySelectorAll("#view-bases .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("bases-folders").style.display = sub === "folders" ? "block" : "none";
+      document.getElementById("bases-templates").style.display = sub === "templates" ? "block" : "none";
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderAllLists() {
+      const fSel = document.getElementById("mFolderPick");
+      fSel.innerHTML = '<option value="">— Выбрать папку —</option>' +
+        folders.map(f => `<option value="${f.id}">${esc(f.name)} (${f.count})</option>`).join("");
+
+      const tSel = document.getElementById("mTplPick");
+      tSel.innerHTML = '<option value="">Шаблон...</option>' +
+        templates.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
+
+      const fWrap = document.getElementById("foldersList");
+      fWrap.innerHTML = folders.length ? folders.map(f => `
+        <div class="list-item">
+          <div class="list-item-head">
+            <span>📂 ${esc(f.name)} ${f.tag ? `<span class="muted">• ${esc(f.tag)}</span>` : ""}</span>
+            <span class="muted">${f.count} чат.</span>
           </div>
-        `;
-      }).join("");
-    }
-
-    function openService(key) {
-      selectedService = catalog.find(s => s.key === key);
-      if (!selectedService) return;
-      selectedTariff = selectedService.tariffs[0];
-      document.getElementById("modalTitle").textContent = `${selectedService.icon || ""} ${selectedService.title}`;
-      document.getElementById("modalDesc").textContent = selectedService.desc;
-      document.getElementById("modalPrompt").textContent = selectedService.prompt;
-      document.getElementById("modalDetails").value = "";
-      renderTariffs();
-      document.getElementById("orderModal").classList.add("open");
-    }
-
-    function renderTariffs() {
-      const wrap = document.getElementById("modalTariffs");
-      wrap.innerHTML = selectedService.tariffs.map((t, idx) => `
-        <div class="tariff-opt ${selectedTariff.name === t.name ? 'selected' : ''}" onclick="selectTariff(${idx})">
-          <span style="font-size:13.5px; font-weight:600;">${t.name}</span>
-          <span style="font-size:13.5px; font-weight:800; color:#93c5fd;">${fmtPrice(t.price)}</span>
+          <div class="muted" style="margin-top:4px; white-space:pre-line;">${esc(f.chats_text.split("\n").slice(0,3).join(", "))}</div>
+          <div class="actions-row">
+            <button class="btn secondary small" onclick="loadFolderIntoMailer(${f.id})">⚡ В рассылку</button>
+            <button class="btn secondary small" onclick="deleteFolder(${f.id})">🗑 Удалить</button>
+          </div>
         </div>
-      `).join("");
+      `).join("") : '<div class="card muted">Папок пока нет. Создайте первую выше или сохраните из парсера.</div>';
+
+      const tWrap = document.getElementById("templatesList");
+      tWrap.innerHTML = templates.length ? templates.map(t => `
+        <div class="list-item">
+          <div class="list-item-head"><span>📝 ${esc(t.name)}</span><span class="muted">${esc(t.created_at)}</span></div>
+          <div class="muted" style="margin-top:4px;">${esc(t.body.slice(0, 140))}</div>
+          <div class="actions-row">
+            <button class="btn secondary small" onclick="loadTemplateIntoMailer(${t.id})">⚡ Подставить</button>
+            <button class="btn secondary small" onclick="deleteTemplate(${t.id})">🗑 Удалить</button>
+          </div>
+        </div>
+      `).join("") : '<div class="card muted">Шаблонов пока нет.</div>';
+
+      const prWrap = document.getElementById("proxiesList");
+      prWrap.innerHTML = proxies.length ? proxies.map(p => `
+        <div class="list-item">
+          <div class="list-item-head"><span>${esc(p.label)}</span><span class="muted">${esc(p.proxy_type)}</span></div>
+          <div class="muted" style="margin-top:4px; word-break:break-all;">${esc(p.value)}</div>
+          <div class="actions-row">
+            <button class="btn secondary small" onclick="copyText('${esc(p.value)}')">📋 Копировать</button>
+            <button class="btn secondary small" onclick="deleteProxy(${p.id})">🗑 Удалить</button>
+          </div>
+        </div>
+      `).join("") : '<div class="muted">Список прокси пуст.</div>';
+
+      const hWrap = document.getElementById("historyList");
+      hWrap.innerHTML = historyItems.length ? historyItems.map(h => `
+        <div class="list-item">
+          <div class="list-item-head">
+            <span>${h.mode === 'telethon' ? '👤 Аккаунт' : '🤖 Бот'} • ${esc(h.created_at)}</span>
+            <span style="color:var(--success)">✓ ${h.sent} / ✕ ${h.failed}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">${esc(h.text_preview)}</div>
+        </div>
+      `).join("") : '<div class="muted">Отчётов пока нет — появятся после первой рассылки.</div>';
     }
 
-    function selectTariff(idx) {
-      selectedTariff = selectedService.tariffs[idx];
-      renderTariffs();
-    }
-
-    function closeModal() {
-      document.getElementById("orderModal").classList.remove("open");
-    }
-
-    async function submitOrder() {
-      const details = document.getElementById("modalDetails").value.trim();
-      if (!details) {
-        showToast("Заполните комментарий / ТЗ к заказу");
-        return;
+    function applyFolderToTargets() {
+      const id = Number(document.getElementById("mFolderPick").value);
+      const f = folders.find(x => x.id === id);
+      if (f) {
+        document.getElementById("mTargets").value = f.chats_text;
+        showToast(`Подгружена папка «${f.name}» (${f.count} чатов)`);
       }
-      const payload = {
-        action: "create_order",
-        service_key: selectedService.key,
-        service_title: selectedService.title,
-        tariff_id: selectedTariff.id,
-        tariff_name: selectedTariff.name,
-        price: selectedTariff.price,
-        details: details
-      };
+    }
 
-      if (apiOnline) {
-        const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-        payload.user_id = u ? u.id : 0;
-        const res = await apiCall("/api/order", "POST", payload);
-        if (res.ok) {
-          closeModal();
-          showToast(`Заказ #${res.order_id} создан!`);
-          initApp();
-        } else {
-          showToast(res.error || "Ошибка создания заказа");
-        }
-      } else if (tg && tg.sendData) {
-        tg.sendData(JSON.stringify(payload));
-        closeModal();
+    function loadFolderIntoMailer(id) {
+      const f = folders.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById("mTargets").value = f.chats_text;
+      switchView("mailer", document.querySelectorAll(".nav-btn")[0]);
+      showToast(`Папка «${f.name}» загружена в рассыльщик`);
+    }
+
+    function applyTemplateToText() {
+      const id = Number(document.getElementById("mTplPick").value);
+      const t = templates.find(x => x.id === id);
+      if (t) document.getElementById("mText").value = t.body;
+    }
+
+    function loadTemplateIntoMailer(id) {
+      const t = templates.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById("mText").value = t.body;
+      switchView("mailer", document.querySelectorAll(".nav-btn")[0]);
+      showToast(`Шаблон «${t.name}» подставлен`);
+    }
+
+    async function uploadPhoto() {
+      const input = document.getElementById("mPhotoInput");
+      if (!input.files.length) return;
+      if (!apiOnline) { showToast("Загрузка фото работает через Live Local API / cloudflared"); return; }
+      const fd = new FormData();
+      fd.append("file", input.files[0]);
+      const res = await fetch("/api/upload", { method: "POST", headers: authHeaders(), body: fd });
+      const data = await res.json();
+      if (data.ok) {
+        uploadedMediaPath = data.path;
+        document.getElementById("mPhotoStatus").textContent = "✅ Прикреплено: " + data.filename;
+        document.getElementById("mPhotoClear").style.display = "inline-block";
       } else {
-        closeModal();
-        showToast("Запустите bot.py и откройте http://127.0.0.1:8080");
+        showToast(data.error || "Ошибка загрузки фото");
       }
     }
 
-    function renderOrders(orders) {
-      const wrap = document.getElementById("ordersList");
-      if (!orders.length) {
-        wrap.innerHTML = '<div class="card"><div class="srv-desc">Заказов пока нет. Оформите первый в каталоге!</div></div>';
-        return;
-      }
-      wrap.innerHTML = orders.map(o => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14px;">
-            <span>#${o.id} • ${o.service_title}</span>
-            <span style="color:#93c5fd">${fmtPrice(o.price)}</span>
-          </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-            ${o.tariff_name} • ${o.status} • ${o.created_at}
-          </div>
-          <div style="font-size:12.5px; margin-top:6px; color:#cbd5e1;">${o.details}</div>
-        </div>
-      `).join("");
+    function clearPhoto() {
+      uploadedMediaPath = "";
+      document.getElementById("mPhotoInput").value = "";
+      document.getElementById("mPhotoStatus").textContent = "";
+      document.getElementById("mPhotoClear").style.display = "none";
     }
 
-    // === РАССЫЛЬЩИК ===
     async function loadAccountChats() {
-      if (!apiOnline) {
-        showToast("Подключите локальный сервер (http://127.0.0.1:8080 или cloudflared)");
-        return;
-      }
-      showToast("Загружаем список чатов...");
+      if (!apiOnline) { showToast("Подключите локальный сервер (cloudflared или http://127.0.0.1:8080)"); return; }
+      showToast("Загружаем чаты аккаунта...");
       const res = await apiCall("/api/chats");
-      if (!res.ok) {
-        showToast(res.error || "Не удалось загрузить чаты");
-        document.getElementById("mailerAccStatus").textContent = res.error;
-        return;
-      }
-      loadedChats = res.chats || [];
-      const wrap = document.getElementById("chatsPickerWrap");
-      const list = document.getElementById("chatsList");
-      wrap.style.display = "block";
-      if (!loadedChats.length) {
-        list.innerHTML = '<div style="padding:8px; font-size:12px; color:var(--muted);">Группы и чаты не найдены.</div>';
-        return;
-      }
-      list.innerHTML = loadedChats.map((c, i) => `
+      if (!res.ok) { showToast(res.error || "Ошибка"); return; }
+      const chats = res.chats || [];
+      document.getElementById("chatsPickerWrap").style.display = "block";
+      document.getElementById("chatsList").innerHTML = chats.length ? chats.map(c => `
         <label class="chat-item">
           <input type="checkbox" class="chat-chk" value="${c.id}" />
-          <div>
-            <div>${c.title}</div>
-            <small>${c.username || c.id} • ${c.type}</small>
-          </div>
+          <div><div>${esc(c.title)}</div><small>${esc(c.username || c.id)} • ${c.type}</small></div>
         </label>
-      `).join("");
-      showToast(`Найдено чатов: ${loadedChats.length}`);
+      `).join("") : '<div class="muted" style="padding:8px;">Группы не найдены.</div>';
+      showToast(`Найдено чатов: ${chats.length}`);
     }
 
     function toggleAllChats() {
       const boxes = document.querySelectorAll(".chat-chk");
-      const allChecked = Array.from(boxes).every(b => b.checked);
-      boxes.forEach(b => b.checked = !allChecked);
+      const all = Array.from(boxes).every(b => b.checked);
+      boxes.forEach(b => b.checked = !all);
     }
 
     async function startBroadcast() {
-      const mode = document.getElementById("mMode").value;
-      const checked = Array.from(document.querySelectorAll(".chat-chk:checked")).map(el => el.value);
-      const manual = document.getElementById("mTargets").value
-        .split(/\r?\n/)
-        .map(s => s.trim())
-        .filter(Boolean);
+      const checked = Array.from(document.querySelectorAll(".chat-chk:checked")).map(x => x.value);
+      const manual = document.getElementById("mTargets").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
       const targets = [...new Set([...checked, ...manual])];
 
       const payload = {
         action: "start_broadcast",
-        mode: mode,
-        targets: targets,
+        mode: document.getElementById("mMode").value,
+        targets,
         text: document.getElementById("mText").value,
+        media_path: uploadedMediaPath,
         with_mentions: document.getElementById("mMentions").checked,
-        delay_min: Number(document.getElementById("mDelayMin").value || 5),
-        delay_max: Number(document.getElementById("mDelayMax").value || 12),
+        mention_count: Number(document.getElementById("mMentionCount").value || 5),
+        delay_min: Number(document.getElementById("mDelayMin").value || 10),
+        delay_max: Number(document.getElementById("mDelayMax").value || 25),
         rounds: Number(document.getElementById("mRounds").value || 1),
-        round_pause: Number(document.getElementById("mRoundPause").value || 60)
+        round_pause: Number(document.getElementById("mRoundPause").value || 120)
       };
 
       if (apiOnline) {
         const res = await apiCall("/api/broadcast/start", "POST", payload);
         showToast(res.message || res.error || "Готово");
-        refreshMailerStatus();
+        refreshStatus();
       } else if (tg && tg.sendData) {
         tg.sendData(JSON.stringify(payload));
       } else {
-        showToast("Откройте панель по адресу http://127.0.0.1:8080");
+        showToast("Запустите python bot.py");
       }
     }
 
     async function stopBroadcast() {
       if (apiOnline) {
         const res = await apiCall("/api/broadcast/stop", "POST");
-        showToast(res.message || "Остановлено");
-        refreshMailerStatus();
+        showToast(res.message || "Останавливаем...");
+        refreshStatus();
       } else if (tg && tg.sendData) {
         tg.sendData(JSON.stringify({ action: "stop_broadcast" }));
       }
@@ -907,14 +854,14 @@
       document.getElementById("stSent").textContent = st.sent || 0;
       document.getElementById("stFail").textContent = st.failed || 0;
       document.getElementById("stRound").textContent = `${st.round || 0}/${st.rounds_total || 0}`;
-      const logsEl = document.getElementById("mailerLogs");
+      const box = document.getElementById("mailerLogs");
       if (st.logs && st.logs.length) {
-        logsEl.textContent = st.logs.join("\n");
-        logsEl.scrollTop = logsEl.scrollHeight;
+        box.textContent = st.logs.join("\n");
+        box.scrollTop = box.scrollHeight;
       }
     }
 
-    async function refreshMailerStatus() {
+    async function refreshStatus() {
       if (!apiOnline) return;
       try {
         const res = await apiCall("/api/broadcast/status");
@@ -924,18 +871,128 @@
 
     function startPolling() {
       if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(refreshMailerStatus, 2500);
+      pollTimer = setInterval(refreshStatus, 2500);
     }
 
-    function sendSupportPing() {
-      if (tg && tg.sendData) {
-        tg.sendData(JSON.stringify({ action: "open_support" }));
-      } else {
-        showToast("Напишите менеджеру напрямую в Telegram-боте");
+    async function runChatSearch() {
+      if (!apiOnline) { showToast("Парсер требует Live Local API / cloudflared"); return; }
+      const q = document.getElementById("pQuery").value.trim();
+      if (!q) { showToast("Введите ключевое слово"); return; }
+      showToast("Ищем чаты...");
+      const res = await apiCall("/api/parser/chats", "POST", { query: q });
+      if (!res.ok) { showToast(res.error || "Ошибка поиска"); return; }
+      parsedChats = res.chats || [];
+      document.getElementById("pChatsActions").style.display = parsedChats.length ? "flex" : "none";
+      document.getElementById("pChatsResults").innerHTML = parsedChats.length ? parsedChats.map(c => `
+        <div class="list-item">
+          <div class="list-item-head"><span>${esc(c.title)}</span><span class="muted">${c.type}</span></div>
+          <div class="muted">${esc(c.username)} ${c.members ? `• ${c.members} уч.` : ""}</div>
+        </div>
+      `).join("") : '<div class="muted">Ничего не найдено.</div>';
+    }
+
+    function sendParsedChatsToMailer() {
+      const list = parsedChats.map(c => c.username).filter(Boolean).join("\n");
+      document.getElementById("mTargets").value = list;
+      switchView("mailer", document.querySelectorAll(".nav-btn")[0]);
+      showToast(`Добавлено ${parsedChats.length} чатов в рассыльщик`);
+    }
+
+    async function saveParsedChatsAsFolder() {
+      const q = document.getElementById("pQuery").value.trim() || "Парсинг";
+      const list = parsedChats.map(c => c.username).filter(Boolean).join("\n");
+      const res = await apiCall("/api/folders", "POST", { name: "Поиск: " + q, tag: "Парсер", chats_text: list });
+      if (res.ok) { showToast("Сохранено в «Базы»"); bootstrap(); }
+    }
+
+    async function runMemberParse() {
+      if (!apiOnline) { showToast("Парсер требует Live Local API / cloudflared"); return; }
+      const target = document.getElementById("pMemberChat").value.trim();
+      const limit = Number(document.getElementById("pMemberLimit").value || 100);
+      if (!target) { showToast("Укажите @username чата"); return; }
+      showToast("Собираем участников...");
+      const res = await apiCall("/api/parser/members", "POST", { target, limit });
+      if (!res.ok) { showToast(res.error || "Ошибка парсинга"); return; }
+      parsedMembers = res.members || [];
+      document.getElementById("pMembersActions").style.display = parsedMembers.length ? "flex" : "none";
+      document.getElementById("pMembersResults").innerHTML =
+        `<div class="muted" style="margin-bottom:8px;">Найдено людей: <b>${parsedMembers.length}</b> (с @username: ${parsedMembers.filter(m=>m.username).length})</div>` +
+        parsedMembers.slice(0, 40).map(m => `
+          <div class="list-item" style="padding:8px 10px;">
+            <span style="font-size:13px; font-weight:600;">${esc(m.name)}</span>
+            <span class="muted"> ${esc(m.username || "ID " + m.id)}</span>
+          </div>
+        `).join("");
+    }
+
+    function copyParsedMembers() {
+      const text = parsedMembers.map(m => m.username).filter(Boolean).join("\n");
+      copyText(text);
+    }
+
+    async function createFolder() {
+      const name = document.getElementById("fName").value.trim();
+      const tag = document.getElementById("fTag").value.trim();
+      const chats_text = document.getElementById("fChats").value.trim();
+      if (!name || !chats_text) { showToast("Заполните название и список чатов"); return; }
+      const res = await apiCall("/api/folders", "POST", { name, tag, chats_text });
+      if (res.ok) {
+        document.getElementById("fName").value = "";
+        document.getElementById("fTag").value = "";
+        document.getElementById("fChats").value = "";
+        showToast("Папка сохранена");
+        bootstrap();
       }
     }
 
-    initApp();
+    async function deleteFolder(id) {
+      await apiCall("/api/folders/" + id, "DELETE");
+      bootstrap();
+    }
+
+    async function createTemplate() {
+      const name = document.getElementById("tName").value.trim();
+      const body = document.getElementById("tBody").value.trim();
+      if (!name || !body) { showToast("Заполните название и текст"); return; }
+      const res = await apiCall("/api/templates", "POST", { name, body });
+      if (res.ok) {
+        document.getElementById("tName").value = "";
+        document.getElementById("tBody").value = "";
+        showToast("Шаблон сохранён");
+        bootstrap();
+      }
+    }
+
+    async function deleteTemplate(id) {
+      await apiCall("/api/templates/" + id, "DELETE");
+      bootstrap();
+    }
+
+    async function createProxy() {
+      const label = document.getElementById("prLabel").value.trim();
+      const proxy_type = document.getElementById("prType").value;
+      const value = document.getElementById("prValue").value.trim();
+      if (!label || !value) { showToast("Заполните поля прокси"); return; }
+      const res = await apiCall("/api/proxies", "POST", { label, proxy_type, value });
+      if (res.ok) {
+        document.getElementById("prLabel").value = "";
+        document.getElementById("prValue").value = "";
+        showToast("Прокси добавлен");
+        bootstrap();
+      }
+    }
+
+    async function deleteProxy(id) {
+      await apiCall("/api/proxies/" + id, "DELETE");
+      bootstrap();
+    }
+
+    function copyText(txt) {
+      if (!txt) { showToast("Пусто"); return; }
+      navigator.clipboard.writeText(txt).then(() => showToast("Скопировано в буфер!"));
+    }
+
+    bootstrap();
   </script>
 </body>
 </html>
